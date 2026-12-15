@@ -25,6 +25,14 @@ impl Order {
             quantity,
         }
     }
+
+    pub fn is_buy(&self) -> bool {
+        self.side == Side::Buy
+    }
+
+    pub fn is_sell(&self) -> bool {
+        self.side == Side::Sell
+    }
 }
 
 /// maker : the existing order lying in the order book , taker : incoming order that hits the maker.
@@ -46,5 +54,11 @@ mod tests {
         assert_eq!(o.side, Side::Buy);
         assert_eq!(o.price, 4000);
         assert_eq!(o.quantity, 10);
+    }
+
+    #[test]
+    fn is_buy_works() {
+        assert!(Order::new(1, Side::Buy, 4000, 10).is_buy());
+        assert!(!Order::new(2, Side::Sell, 4000, 10).is_buy());
     }
 }
